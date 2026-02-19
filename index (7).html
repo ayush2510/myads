@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F&B Consultancy | Expert Food & Beverage Industry Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --teal-dark: #0d3b3f;
+            --teal: #0f5156;
+            --teal-medium: #147a82;
+            --teal-light: #1a9ba5;
+            --blue-dark: #0a2540;
+            --blue: #1a3a5c;
+            --blue-medium: #2563eb;
+            --blue-light: #3b82f6;
+            --white: #ffffff;
+            --grey-50: #f8fafb;
+            --grey-100: #f1f5f7;
+            --grey-200: #e2e8ed;
+            --grey-300: #cdd5dc;
+            --grey-400: #9ba8b5;
+            --grey-600: #5a6a7a;
+            --grey-800: #2d3a45;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--grey-800);
+            background: linear-gradient(135deg, #0a1a1c 0%, #0d2830 50%, #0a2035 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Aurora Background */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .aurora-blob-1 {
+            width: 600px;
+            height: 600px;
+            background: rgba(20, 122, 130, 0.4);
+            top: -200px;
+            left: -100px;
+        }
+
+        .aurora-blob-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(37, 99, 235, 0.3);
+            top: 30%;
+            right: -150px;
+        }
+
+        .aurora-blob-3 {
+            width: 700px;
+            height: 700px;
+            background: rgba(14, 165, 168, 0.35);
+            bottom: -200px;
+            left: 30%;
+        }
+
+        /* Glass Card Base */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            position: relative;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: calc(100% - 40px);
+            max-width: 1240px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+        }
+
+        .nav-container {
+            max-width: 100%;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.9), rgba(37, 99, 235, 0.9));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        .logo-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: #4fd1c5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 0.88rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            padding: 10px 18px;
+            border-radius: 12px;
+            display: inline-block;
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.9), rgba(37, 99, 235, 0.9)) !important;
+            color: var(--white) !important;
+            padding: 12px 26px !important;
+            border-radius: 14px !important;
+            font-weight: 600 !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+        }
+
+        /* Mobile Menu Checkbox Hack */
+        .mobile-menu-checkbox {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge-dot {
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border-radius: 50%;
+        }
+
+        .hero-badge span {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.12;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #4fd1c5, #63b3ed, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 520px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.95), rgba(37, 99, 235, 0.95));
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(20, 122, 130, 0.4);
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        .hero-stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        /* Hero Main Card */
+        .hero-main-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .hero-main-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-main-card-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.9), rgba(37, 99, 235, 0.9));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-main-card-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--white);
+        }
+
+        .hero-main-card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-main-card-subtitle {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+        }
+
+        .hero-cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hero-cert-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .hero-cert-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(8px);
+        }
+
+        .hero-cert-check {
+            width: 26px;
+            height: 26px;
+            background: rgba(16, 185, 129, 0.25);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .hero-cert-check svg {
+            width: 14px;
+            height: 14px;
+            fill: #34d399;
+        }
+
+        .hero-cert-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+        }
+
+        /* Floating Badges */
+        .floating-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 18px 22px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .floating-badge-1 {
+            top: -25px;
+            right: -25px;
+        }
+
+        .floating-badge-2 {
+            bottom: -20px;
+            left: -25px;
+        }
+
+        .floating-badge-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.9), rgba(37, 99, 235, 0.9));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-badge-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--white);
+        }
+
+        .floating-badge-text {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--teal-dark);
+        }
+
+        .floating-badge-sub {
+            font-size: 0.75rem;
+            color: var(--grey-400);
+            font-weight: 400;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 7rem 0;
+            position: relative;
+        }
+
+        .section-light {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--teal-light);
+            margin-bottom: 1rem;
+        }
+
+        .section-label-line {
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--teal-light), var(--blue-medium));
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        /* Certifications Marquee */
+        .cert-marquee-section {
+            padding: 3.5rem 0;
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 2rem;
+            animation: marquee 40s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            transition: background 0.3s ease;
+        }
+
+        .marquee-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .marquee-item svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--teal-light);
+        }
+
+        .marquee-item span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--white);
+            letter-spacing: 0.3px;
+        }
+
+        /* CSS-Only Tabs */
+        .tabs-container {
+            position: relative;
+        }
+
+        .tab-input {
+            display: none;
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-label {
+            padding: 14px 32px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .tab-label:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        #tab1:checked ~ .tabs-nav .tab-label[for="tab1"],
+        #tab2:checked ~ .tabs-nav .tab-label[for="tab2"] {
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.9), rgba(37, 99, 235, 0.9));
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(20, 122, 130, 0.35);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        #tab1:checked ~ .tabs-content .tab-content-1,
+        #tab2:checked ~ .tabs-content .tab-content-2 {
+            display: block;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.25rem;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            width: 54px;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.9), rgba(37, 99, 235, 0.9));
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .service-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: var(--teal-light);
+            transition: fill 0.4s ease;
+        }
+
+        .service-card:hover .service-icon svg {
+            fill: var(--white);
+        }
+
+        .service-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-experience-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 22px 32px;
+            margin-bottom: 2rem;
+        }
+
+        .about-experience-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3.25rem;
+            font-weight: 800;
+            color: #4fd1c5;
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .about-experience-text {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .about-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.85;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .about-feature-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(79, 209, 197, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(79, 209, 197, 0.2);
+        }
+
+        .about-feature-icon svg {
+            width: 14px;
+            height: 14px;
+            fill: #4fd1c5;
+        }
+
+        .about-feature span {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .about-image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .about-img-block {
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .about-img-block:first-child {
+            grid-row: span 2;
+        }
+
+        .about-img-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 200px;
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.6), rgba(37, 99, 235, 0.5));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 14px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about-img-block:first-child .about-img-placeholder {
+            min-height: 432px;
+        }
+
+        .about-img-placeholder svg {
+            width: 56px;
+            height: 56px;
+            fill: rgba(255, 255, 255, 0.4);
+        }
+
+        .about-img-placeholder span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-stat-overlay {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 28px 38px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .about-stat-overlay-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--teal);
+            letter-spacing: -1px;
+        }
+
+        .about-stat-overlay-text {
+            font-size: 0.82rem;
+            color: var(--grey-600);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        /* Process Section */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            transition: all 0.4s ease;
+        }
+
+        .process-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .process-number {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.9), rgba(37, 99, 235, 0.9));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.75rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .process-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.85rem;
+        }
+
+        .process-card p {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 7rem 0;
+        }
+
+        .cta-glass-container {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 32px;
+            padding: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            margin-bottom: 1.25rem;
+            line-height: 1.15;
+        }
+
+        .cta-text {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2.75rem;
+            font-weight: 300;
+            line-height: 1.75;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: rgba(255, 255, 255, 0.95) !important;
+            color: var(--teal-dark) !important;
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-white:hover {
+            background: var(--white) !important;
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-info-item svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: var(--teal-light);
+            stroke-width: 2;
+        }
+
+        .cta-info-item span {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6rem 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3.5rem;
+            margin-bottom: 4.5rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            margin-top: 1.5rem;
+            margin-bottom: 1.75rem;
+            font-weight: 300;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: linear-gradient(135deg, rgba(20, 122, 130, 0.8), rgba(37, 99, 235, 0.8));
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .footer-social a svg {
+            width: 20px;
+            height: 20px;
+            fill: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-social a:hover svg {
+            fill: var(--white);
+        }
+
+        .footer-column h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 1.75rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--teal-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 2.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.88rem;
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+
+            .about-visual {
+                order: -1;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cta-glass-container {
+                padding: 3.5rem 2.5rem;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                width: calc(100% - 24px);
+                top: 12px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            /* Mobile Menu with Checkbox */
+            .mobile-menu-checkbox:checked ~ .nav-container .nav-links {
+                display: flex;
+                position: absolute;
+                top: 80px;
+                left: 12px;
+                right: 12px;
+                background: rgba(13, 59, 63, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 20px;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img-block:first-child .about-img-placeholder {
+                min-height: 220px;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-title {
+                font-size: 1.75rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab-label {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Aurora Background -->
+    <div class="aurora-bg">
+        <div class="aurora-blob aurora-blob-1"></div>
+        <div class="aurora-blob aurora-blob-2"></div>
+        <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L19.27 7.5 12 10.82 4.73 7.5 12 4.18zM4 9.04l7 3.5v7.42l-7-3.5V9.04zm9 10.92v-7.42l7-3.5v7.42l-7 3.5z"/></svg>
+                </div>
+                <span class="logo-text">F&B <span>Consultancy</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <div class="hero-badge-dot"></div>
+                    <span>Trusted Industry Partner</span>
+                </div>
+                <h1>Expert <span class="highlight">Food & Beverage</span> Consultancy Solutions</h1>
+                <p class="hero-description">Comprehensive certification, compliance, and consultancy services helping businesses navigate the complex landscape of food industry regulations and standards.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">
+                        Get Started
+                        <svg fill="none" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#services" class="btn-secondary">
+                        Explore Services
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">28+</div>
+                        <div class="hero-stat-label">Years Experience</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">500+</div>
+                        <div class="hero-stat-label">Clients Served</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">15+</div>
+                        <div class="hero-stat-label">Certifications</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="hero-main-card">
+                        <div class="hero-main-card-header">
+                            <div class="hero-main-card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <div>
+                                <div class="hero-main-card-title">Certifications</div>
+                                <div class="hero-main-card-subtitle">Active compliance tracking</div>
+                            </div>
+                        </div>
+                        <div class="hero-cert-list">
+                            <div class="hero-cert-item">
+                                <div class="hero-cert-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="hero-cert-text">ISO 9001:2015 – Quality Management</span>
+                            </div>
+                            <div class="hero-cert-item">
+                                <div class="hero-cert-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="hero-cert-text">FSSAI Registration & Compliance</span>
+                            </div>
+                            <div class="hero-cert-item">
+                                <div class="hero-cert-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="hero-cert-text">US FDA Registration</span>
+                            </div>
+                            <div class="hero-cert-item">
+                                <div class="hero-cert-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="hero-cert-text">HACCP & GMP Certified</span>
+                            </div>
+                            <div class="hero-cert-item">
+                                <div class="hero-cert-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="hero-cert-text">Halal & Organic Certification</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-badge floating-badge-1">
+                        <div class="floating-badge-icon">
+                            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <div class="floating-badge-text">ISO Certified</div>
+                            <div class="floating-badge-sub">All Standards</div>
+                        </div>
+                    </div>
+                    <div class="floating-badge floating-badge-2">
+                        <div class="floating-badge-icon">
+                            <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <div>
+                            <div class="floating-badge-text">Fast Processing</div>
+                            <div class="floating-badge-sub">Quick Approvals</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Marquee -->
+    <section class="cert-marquee-section" id="certifications">
+        <div class="marquee-track">
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 9001:2015</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 14001:2015</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 45001:2018</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 50001:2018</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>FSSAI</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>US FDA</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>HACCP</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>GMP</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Halal</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Organic</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>APEDA</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>RCMC</span></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 9001:2015</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 14001:2015</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 45001:2018</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>ISO 50001:2018</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>FSSAI</span></div>
+            <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>US FDA</span></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section-light" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Our Services
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">Comprehensive Industry Solutions</h2>
+                <p class="section-subtitle">From certifications and compliance to consultancy and support — we deliver end-to-end services for the Food & Beverage industry.</p>
+            </div>
+
+            <!-- CSS-Only Tabs -->
+            <div class="tabs-container">
+                <input type="radio" name="tabs" id="tab1" class="tab-input" checked>
+                <input type="radio" name="tabs" id="tab2" class="tab-input">
+                
+                <div class="tabs-nav">
+                    <label for="tab1" class="tab-label">Certifications & Compliance</label>
+                    <label for="tab2" class="tab-label">Support & Consultancy</label>
+                </div>
+
+                <div class="tabs-content">
+                    <!-- Tab 1: Certifications -->
+                    <div class="tab-content tab-content-1">
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                </div>
+                                <h3>ISO 9001:2015</h3>
+                                <p>Quality Management Systems certification ensuring consistent quality across all processes and customer satisfaction.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <h3>ISO 14001:2015</h3>
+                                <p>Environmental Management Systems helping organizations minimize their environmental footprint.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                                </div>
+                                <h3>ISO 45001:2018</h3>
+                                <p>Occupational Health and Safety Management Systems for safer workplace environments.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                                <h3>ISO 50001:2018</h3>
+                                <p>Energy Management Systems to optimize energy performance and reduce consumption costs.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                </div>
+                                <h3>FSSAI Compliance</h3>
+                                <p>Complete FSSAI registration, licensing, and compliance support for food businesses across India.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                </div>
+                                <h3>US FDA Registration</h3>
+                                <p>FDA registration and compliance services for food facilities exporting to the United States.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                </div>
+                                <h3>RCMC Certificate</h3>
+                                <p>Registration-Cum-Membership Certificate for export-oriented businesses and trade organizations.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                </div>
+                                <h3>APEDA Registration</h3>
+                                <p>Agricultural and Processed Food Products Export Development Authority registration support.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                                </div>
+                                <h3>Halal Certification</h3>
+                                <p>Halal certification services ensuring products meet Islamic dietary laws and standards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Support & Consultancy -->
+                    <div class="tab-content tab-content-2">
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                                </div>
+                                <h3>Audit Services</h3>
+                                <p>Comprehensive audit services including internal audits, supplier audits, and compliance assessments.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                </div>
+                                <h3>Training Services</h3>
+                                <p>Professional training programs for food safety, quality management, and industry best practices.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                </div>
+                                <h3>Documentation Services</h3>
+                                <p>Complete documentation support for ISO standards, regulatory compliance, and quality systems.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                </div>
+                                <h3>Food Packaging Consultancy</h3>
+                                <p>Expert guidance on food packaging materials, labeling regulations, and compliance requirements.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                </div>
+                                <h3>Food Product Development</h3>
+                                <p>End-to-end product development services from concept to market-ready food products.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                </div>
+                                <h3>Supply Chain Management</h3>
+                                <p>Optimize your supply chain with our strategic planning and logistics management services.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                </div>
+                                <h3>Sensory Evaluation</h3>
+                                <p>Scientific sensory evaluation and testing services for food quality and consumer acceptance.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                </div>
+                                <h3>Nutritional Analysis</h3>
+                                <p>Detailed nutritional analysis and labeling services meeting regulatory requirements.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <h3>Shelf-Life Testing</h3>
+                                <p>Comprehensive shelf-life testing and stability studies for food product safety assurance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual">
+                    <div class="about-image-grid">
+                        <div class="about-img-block">
+                            <div class="about-img-placeholder">
+                                <svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                <span>Our Facility</span>
+                            </div>
+                        </div>
+                        <div class="about-img-block">
+                            <div class="about-img-placeholder" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.6), rgba(99, 179, 237, 0.5));">
+                                <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                <span>Expert Team</span>
+                            </div>
+                        </div>
+                        <div class="about-img-block">
+                            <div class="about-img-placeholder" style="background: linear-gradient(135deg, rgba(79, 209, 197, 0.5), rgba(20, 122, 130, 0.6));">
+                                <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                <span>Certifications</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-stat-overlay">
+                        <div class="about-stat-overlay-number">28+</div>
+                        <div class="about-stat-overlay-text">Years of Excellence</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="section-label">
+                        <span class="section-label-line"></span>
+                        About Us
+                    </div>
+                    <div class="about-experience-badge">
+                        <div class="about-experience-number">28</div>
+                        <div class="about-experience-text">Years in Food &<br>Beverage Industry</div>
+                    </div>
+                    <h2 class="about-title">Your Trusted Partner in F&B Compliance & Growth</h2>
+                    <p class="about-text">With over 28 years of experience in the Food and Beverage industry, our consultancy provides a comprehensive range of services designed to help businesses achieve their goals and comply with relevant regulations and standards.</p>
+                    <p class="about-text">Our team of experts is dedicated to providing customized solutions including FSSAI registration and audits, food labeling, ISO documentation, food quality improvement, inspection of warehouses and cold storages, and much more.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                            <span>FSSAI Registration</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                            <span>ISO Documentation</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                            <span>Food Labeling</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                            <span>Quality Improvement</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                            <span>Warehouse Inspection</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+                            <span>Export Compliance</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn-primary">
+                        Schedule a Consultation
+                        <svg fill="none" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section section-light" id="process">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Our Process
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">How We Work With You</h2>
+                <p class="section-subtitle">A streamlined four-step process designed to deliver maximum value with minimal disruption to your operations.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <h3>Consultation</h3>
+                    <p>We begin with a thorough understanding of your business needs, current compliance status, and growth objectives.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <h3>Assessment</h3>
+                    <p>Our experts conduct comprehensive gap analysis and identify areas requiring attention for certification readiness.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <h3>Implementation</h3>
+                    <p>We develop and implement customized solutions including documentation, training, and system improvements.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">04</div>
+                    <h3>Certification</h3>
+                    <p>We guide you through the audit process and ensure successful certification with ongoing support and maintenance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-glass-container">
+                <div class="cta-content">
+                    <div class="section-label" style="color: #1a9ba5;">
+                        <span class="section-label-line"></span>
+                        Get Started Today
+                        <span class="section-label-line"></span>
+                    </div>
+                    <h2 class="cta-title">Ready to Elevate Your F&B Business?</h2>
+                    <p class="cta-text">Contact us today to learn how our 28+ years of expertise can help your business succeed in the Food & Beverage industry with the right certifications and compliance.</p>
+                    <div class="cta-buttons">
+                        <a href="mailto:info@fandBconsultancy.com" class="btn-primary btn-white">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Email Us
+                        </a>
+                        <a href="tel:+919999999999" class="btn-secondary">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Call Now
+                        </a>
+                    </div>
+                    <div class="cta-info">
+                        <div class="cta-info-item">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span>Free Initial Consultation</span>
+                        </div>
+                        <div class="cta-info-item">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span>Customized Solutions</span>
+                        </div>
+                        <div class="cta-info-item">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span>Expert Team Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L19.27 7.5 12 10.82 4.73 7.5 12 4.18zM4 9.04l7 3.5v7.42l-7-3.5V9.04zm9 10.92v-7.42l7-3.5v7.42l-7 3.5z"/></svg>
+                        </div>
+                        <span class="logo-text">F&B <span>Consultancy</span></span>
+                    </a>
+                    <p>With over 28 years of experience in the Food and Beverage industry, we provide comprehensive certification, compliance, and consultancy services to help businesses succeed.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg></a>
+                        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Certifications</h4>
+                    <ul>
+                        <li><a href="#services">ISO 9001:2015</a></li>
+                        <li><a href="#services">ISO 14001:2015</a></li>
+                        <li><a href="#services">ISO 45001:2018</a></li>
+                        <li><a href="#services">FSSAI Compliance</a></li>
+                        <li><a href="#services">US FDA Registration</a></li>
+                        <li><a href="#services">Halal Certification</a></li>
+                        <li><a href="#services">HACCP & GMP</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Audit Services</a></li>
+                        <li><a href="#services">Training Services</a></li>
+                        <li><a href="#services">Documentation</a></li>
+                        <li><a href="#services">Food Packaging</a></li>
+                        <li><a href="#services">Product Development</a></li>
+                        <li><a href="#services">Nutritional Analysis</a></li>
+                        <li><a href="#services">Shelf-Life Testing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:info@fandBconsultancy.com">info@fandBconsultancy.com</a></li>
+                        <li><a href="tel:+919999999999">+91 99999 99999</a></li>
+                        <li><a href="#">Mumbai, India</a></li>
+                    </ul>
+                    <h4 style="margin-top: 2rem;">Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 F&B Consultancy. All rights reserved.</p>
+                <p>Trusted by 500+ businesses across the Food & Beverage industry.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
